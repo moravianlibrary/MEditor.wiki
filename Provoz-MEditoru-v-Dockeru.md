@@ -21,4 +21,16 @@ Ačkoliv je Docker součástí oficiálního repozitáře Ubuntu, je tato verze 
 **MEditor se spustí příkazem:**
 `docker run -v /meditor-data:/meditor-data -v /imageserver-data:/imageserver-data  -t -i -p 8080:8080 -p 80:80 -p 443:443 -p 8001:8000 martinrumanek/meditor-iipsrv /initData.sh`
 
+**Konfigurace MEditoru**
+Nyní je nutné MEditor nakonfigurovat. Konfigurační souboury se nachází v adresáři `/meditor-data/.meditor`, v tomto adresáři otevřete soubor configuration.properties a změňte následující direktivy:
+* fedoraHost
+* fedoraLogin
+* fedoraPassword
+* fedoraVersion
+* krameriusHost
+* krameriusLogin
+* krameriusPassword
+* hostname - zde vložte doménové jméno meditoru
+* imageServer.url - zde vložte doménový alias pro imageserver, následovaný řetězcem /imageserver/
+
 
