@@ -14,7 +14,7 @@ Oba dva disku naformátujte na EXT4 a na konci instalace je připojte k adresá�
 
 K tomuto serveru přiřaďte doménové jméno, např. `editor.example.com` a alias `imageserver.example.com`.
 
-**Instalace Dockeru:**
+**Instalace Dockeru**:
 Ačkoliv je Docker součástí oficiálního repozitáře Ubuntu, je tato verze příliš zastaralá. Aktuální Docker nainstalujete příkazem:
 `curl -s https://get.docker.io/ubuntu/ | sudo sh`
 
