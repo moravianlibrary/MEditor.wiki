@@ -19,7 +19,7 @@ Ačkoliv je Docker součástí oficiálního repozitáře Ubuntu, je tato verze 
 `curl -s https://get.docker.io/ubuntu/ | sudo sh`
 
 **MEditor se spustí příkazem:**
-`docker run -v /meditor-data:/meditor-data -v /imageserver-data:/imageserver-data  -t -i -p 8080:8080 -p 80:80 -p 443:443 -p 8001:8000 martinrumanek/meditor-iipsrv /initData.sh`
+`docker run -v /meditor-data:/meditor-data -v /imageserver-data:/imageserver-data  -t -i -p 8080:8080 -p 80:80 -p 443:443 martinrumanek/meditor-iipsrv /initData.sh`
 
 Defaultní login a heslo je medit/medit.
 
