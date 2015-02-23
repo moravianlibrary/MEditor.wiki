@@ -1,0 +1,26 @@
+# used technologies, links to related projects, activity of related communities
+
+<!-- No auto-Table of Contents support! -->
+
+
+----
+
+# Screencasts
+
+These screencasts are only available in Czech language.
+
+## Introduction to creation mode
+
+<wiki:video url="http://www.youtube.com/watch?v=o3Uwxdu5BX0"/>
+
+## Introduction to edit mode
+
+<wiki:video url="http://www.youtube.com/watch?v=yToGGwxhywI"/>
+
+## Demo of workflow for periodicals
+
+<wiki:video url="http://www.youtube.com/watch?v=BdP2xc77DAI"/>
+
+## Another useful screencast (connecting periodicals already stored in Fedora)
+
+<wiki:video url="http://www.youtube.com/watch?v=gwYD9t10mXI"/>
