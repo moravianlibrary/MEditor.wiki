@@ -24,6 +24,7 @@ medit:
     - /data/meditor:/meditor-data
     - /data/meditor/logs:/home/meditor/tomcat/logs
     - /mnt/sshfs/imageserver-data/:/imageserver-data
+    - /etc/localtime:/etc/localtime
   command: /init.sh
   links:
     - meditorPostgres:meditorPostgres
@@ -34,6 +35,7 @@ meditorPostgres:
     - POSTGRES_PASSWORD=meditor
   volumes:
     - /data/meditor/postgres:/var/lib/postgresql/data
+    - /etc/localtime:/etc/localtime
   ports:
     - "5432:5432"
 postgresbackup:
@@ -45,6 +47,7 @@ postgresbackup:
     - meditorPostgres:meditorPostgres
   volumes:
    - /data/meditor/backup:/backup
+   - /etc/localtime:/etc/localtime
 </pre> 
 
 Poté v tomto adresáři spustíme příkaz fig up a MEditor je nastartován.
