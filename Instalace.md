@@ -63,3 +63,5 @@ Nyní je nutné MEditor nakonfigurovat. Konfigurační souboury se nachází v a
 * hostname - zde vložte doménové jméno meditoru
 * imageServer.url - zde vložte doménový alias pro imageserver, následovaný řetězcem /imageserver/
 
+[Popis dalších konfiguračních direktiv](https://github.com/moravianlibrary/MEditor/wiki/Configuration-Properties-File)
+
