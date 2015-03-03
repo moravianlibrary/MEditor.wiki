@@ -1,7 +1,3 @@
-# One-sentence summary of this page.
-
-# Introduction
-
 How to set your configuration.properties file
 
 syntax: parameter=value1, value2, ...
