@@ -2,7 +2,7 @@
 
 **Poznámka:** V MEditoru je nyní distribuován s interním imageserverem IIPImage. Systémovější by bylo mít tuto komponentu přibalenou u Krameria nebo jako zvláštní server. Brzo bude vyřešeno a migrace dat bude velmi jednoduchá.
 
-MEditor se skládá z několik komponent, které jsou baleny v kontejnerech pomocí [Dockeru](https://www.docker.com/). Tyto kontejnery jsou potom spojeny pomocí nástroje [Fig](http://www.fig.sh/)
+MEditor se skládá z několik komponent, které jsou baleny v kontejnerech pomocí [Dockeru](https://www.docker.com/). Tyto kontejnery jsou potom spojeny pomocí nástroje [Docker-compose](https://docs.docker.com/compose/)
 
 **Doporučené požadavky**
 - 2 jádra
@@ -11,7 +11,7 @@ MEditor se skládá z několik komponent, které jsou baleny v kontejnerech pomo
 - datový oddíl připojený na mountpoint /data - 100 GB
 - jakýkoliv 64-bitový Linux na který jde nainstalovat Docker (v MZK používáme [Fedora Server](https://getfedora.org/cs/server/), ale je možné použít i Debian Wheezy nebo Ubuntu)
 
-Poté co nainstalujeme balíky Dockeru a Figu, si například v adresáři /root/meditor/ vytvoříme soubor fig.yml s obsahem:
+Poté co nainstalujeme balíky Dockeru a Docker-compose, si například v adresáři /root/meditor/ vytvoříme soubor docker-compose.yml s obsahem:
 
 <pre>
 medit:
