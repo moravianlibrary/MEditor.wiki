@@ -1,6 +1,5 @@
-**Tip:** Meditor slouží k editaci a vytváření dokumentů v úložiště Fedora Commons. Nad tímto úložištěm je možné provozovat prezentační systém Kramerius, který je možné také prozovat v Dockeru, viz [Provoz Krameria v Dockeru](https://github.com/moravianlibrary/kramerius/wiki/Provoz-Krameria-v--Dockeru)
+**Tip:** Meditor slouží k editaci a vytváření dokumentů v úložiště Fedora Commons. Nad tímto úložištěm je možné provozovat prezentační systém Kramerius, který je možné také prozovat v Dockeru, viz [Provoz Krameria v Dockeru](https://github.com/moravianlibrary/kramerius-docker)
 
-**Poznámka:** V MEditoru je nyní distribuován s interním imageserverem IIPImage. Systémovější by bylo mít tuto komponentu přibalenou u Krameria nebo jako zvláštní server. Brzo bude vyřešeno a migrace dat bude velmi jednoduchá.
 
 MEditor se skládá z několik komponent, které jsou baleny v kontejnerech pomocí [Dockeru](https://www.docker.com/). Tyto kontejnery jsou potom spojeny pomocí nástroje [Docker-compose](https://docs.docker.com/compose/)
 
@@ -9,53 +8,62 @@ MEditor se skládá z několik komponent, které jsou baleny v kontejnerech pomo
 - 4 GB RAM
 - systémový oddíl 20 GB (EXT4)
 - datový oddíl připojený na mountpoint /data - 100 GB
-- jakýkoliv 64-bitový Linux na který jde nainstalovat Docker (v MZK používáme [Fedora Server](https://getfedora.org/cs/server/), ale je možné použít i Debian Wheezy nebo Ubuntu)
+- jakýkoliv 64-bitový Linux na který jde nainstalovat Docker
 
 Poté co nainstalujeme balíky Dockeru a Docker-compose, si například v adresáři /root/meditor/ vytvoříme soubor docker-compose.yml s obsahem:
 
 <pre>
-medit:
+meditor:
   image: moravianlibrary/meditor
-  ports:
-    - "80:80"
-    - "443:443"
-    - "8000:8000"
+  restart: always
+  environment:
+   - identities=openid
+   - dbName=meditor
+   - dbHost=meditorPostgres
+   - dbPassword=meditor
+   - z39.50Profile=mzk
+   - oaiUrls=https://aleph.mzk.cz/OAI
+   - fedoraHost=http://fedora.mzk.cz/fedora
+   - fedoraLogin=fedoraAdmin
+   - fedoraPassword=*
+   - fedoraVersion=3.5
+   - krameriusHost=http://kramerius.mzk.cz/search
+   - krameriusLogin=*
+   - krameriusPassword=*
+   - createIngestInfoXmlFile=no
+   - documentTypes=monograph, periodical
+   - imageServer.url=http://imageserver.fsv.cuni.cz/imageserver/
+   - imageServer.known=/data/imageserver
+   - imageServer.unknown=/data/imageserver/meditor/
+   - imageExtension=jpg, JPG, png, tiff, tif, jpeg, jp2, pdf, wav, mp3, ogg
+   - hostname=https://editor.staff.mzk.cz
+   - genImagesLifetime=7
+   - identities=ldap
+   - inputQueue=/data/meditor/import
   volumes:
-    - /data/meditor:/meditor-data
-    - /data/meditor/logs:/home/meditor/tomcat/logs
-    - /mnt/sshfs/imageserver-data/:/imageserver-data
-    - /etc/localtime:/etc/localtime
-  command: /init.sh
+    - /data/meditor:/data/meditor
+    - /data/imageserver:/data/imageserver
+    - /data/meditor/.meditor:/root/.meditor/
+  ports:
+    - "80:8080"
+    - "443:8443"
   links:
     - meditorPostgres:meditorPostgres
 meditorPostgres:
   image: "postgres:9.3"
+  restart: always
   environment:
     - POSTGRES_USER=meditor
     - POSTGRES_PASSWORD=meditor
+    - POSTGRES_DB=meditor
   volumes:
     - /data/meditor/postgres:/var/lib/postgresql/data
-    - /etc/localtime:/etc/localtime
   ports:
     - "5432:5432"
-postgresbackup:
-  image: moravianlibrary/postgresbackup
-  environment:
-    - POSTGRES_USER=meditor
-    - POSTGRES_PASSWORD=meditor
-  links:
-    - meditorPostgres:meditorPostgres
-  volumes:
-   - /data/meditor/backup:/backup
-   - /etc/localtime:/etc/localtime
 </pre> 
 
-Poté v tomto adresáři spustíme příkaz fig up a MEditor je nastartován.
+Je nutné změnit, některé konfigurační direktivy, dle vaší instalace, především:
 
-
-
-**Konfigurace MEditoru**
-Nyní je nutné MEditor nakonfigurovat. Konfigurační souboury se nachází v adresáři `/data/meditor/.meditor`, v tomto adresáři otevřete soubor configuration.properties a změňte následující direktivy:
 * fedoraHost
 * fedoraLogin
 * fedoraPassword
@@ -64,7 +72,9 @@ Nyní je nutné MEditor nakonfigurovat. Konfigurační souboury se nachází v a
 * krameriusLogin
 * krameriusPassword
 * hostname - zde vložte doménové jméno meditoru
-* imageServer.url - zde vložte doménový alias pro imageserver, následovaný řetězcem /imageserver/
+* imageServer.url - zde vložte doménový alias pro imageserver
+
+Poté v tomto adresáři spustíme příkaz docker-compose up -d a MEditor je nastartován.
 
 [Popis dalších konfiguračních direktiv](https://github.com/moravianlibrary/MEditor/wiki/Configuration-Properties-File)
 
