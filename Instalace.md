@@ -60,6 +60,25 @@ meditorPostgres:
     - /data/meditor/postgres:/var/lib/postgresql/data
   ports:
     - "5432:5432"
+ldap:
+  image: nickstenning/slapd
+  environment:
+    -  LDAP_DOMAIN=medit.mzk.cz
+    -  LDAP_ORGANISATION="MZK"
+    -  LDAP_ROOTPASS=s3cr3tpassw0rd
+  volumes:
+    - /meditor-data/ldap/etc:/etc/ldap/slapd.d
+    - /meditor-data/ldap/ldap:/var/lib/ldap/
+phpldapadmin:
+  image: windfisch/phpldapadmin
+  links:
+    - ldap:ldap
+  environment:
+    -  LDAP_HOST=ldap
+    -  LDAP_BASE_DN=dc=medit,dc=mzk,dc=cz
+    -  LDAP_LOGIN_DN=cn=admin,dc=medit,dc=mzk,dc=cz
+  ports:
+    - "444:443"
 </pre> 
 
 Je nutné změnit, některé konfigurační direktivy, dle vaší instalace, především:
