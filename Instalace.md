@@ -32,11 +32,11 @@ meditor:
    - krameriusPassword=*
    - createIngestInfoXmlFile=no
    - documentTypes=monograph, periodical
-   - imageServer.url=http://imageserver.fsv.cuni.cz/imageserver/
+   - imageServer.url=*
    - imageServer.known=/data/imageserver
    - imageServer.unknown=/data/imageserver/meditor/
    - imageExtension=jpg, JPG, png, tiff, tif, jpeg, jp2, pdf, wav, mp3, ogg
-   - hostname=https://editor.staff.mzk.cz
+   - hostname=*
    - genImagesLifetime=7
    - identities=ldap
    - inputQueue=/data/meditor/import
