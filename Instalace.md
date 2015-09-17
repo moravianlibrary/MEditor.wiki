@@ -17,7 +17,6 @@ meditor:
   image: moravianlibrary/meditor
   restart: always
   environment:
-   - identities=openid
    - dbName=meditor
    - dbHost=meditorPostgres
    - dbPassword=meditor
