@@ -1,4 +1,4 @@
-# Nastavní projektu v IntelliJ IDEA
+# Nastavení projektu v IntelliJ IDEA
 Stáhneme se zdrojové kódy z Gitu:
 `git clone https://github.com/moravianlibrary/MEditor.git`
 
@@ -11,11 +11,11 @@ Nastavíme sestavení projektu. Projekt používá Maven, přes `edit configurat
 Pro běh projektu přidáme `GWT configurations` takto:
 ![](http://i.imgur.com/VNFm1ws.png)
 
-V domácím adresáři se nachází složka .meditor, která obsahuje kofigurační soubory.
+V domácím adresáři se nachází složka .meditor, která obsahuje konfigurační soubory. Vytvoříme soubor configuration.properties.
 
     $ vim ~/.meditor/configuration.properties
 
-Do souboru vložíme `configuration.properties` tento obsah. Pro klíč krameriusPassword= musíme nastavit heslo do Krameria. Kramerius běží lokálně v Docker kontejneru, více informací níže.
+Do souboru vložíme tento obsah. Pro klíč krameriusPassword= musíme nastavit heslo do Krameria. Kramerius běží lokálně v Docker kontejneru, více informací níže.
 
 	#configuration file for module metadata editor
 	#Thu May 21 08:27:29 CEST 2015
@@ -45,3 +45,58 @@ Do souboru vložíme `configuration.properties` tento obsah. Pro klíč krameriu
 	z39.50Host=82.144.144.53
 	z39.50Port =9998
 	z39.50Base=
+
+Vytvoříme soubor ldap.properties.
+
+    $ vim ~/.meditor/ldap.properties
+
+A nahrajeme do něj tento obsah.
+
+	url=ldap://localhost:389
+	base=dc=medit,dc=mzk,dc=cz
+	userDN=dc=medit,dc=mzk,dc=cz
+	loginAttribute=uid
+
+## Zprovoznění Docker kontejneru potřebných pro běh Meditoru
+V domovském adresáři si vytvoříme složku medit-test-space
+
+	$ mkdir ~/medit-test-space
+
+A v ní soubor docker-compose.yml
+
+	$ vim docker-compose.yml
+
+Do souboru nahrajeme tento obsah:
+
+	meditorPostgres:
+	  image: "postgres:9.3"
+	  environment:
+		- POSTGRES_USER=meditor
+		- POSTGRES_PASSWORD=meditor
+		- POSTGRES_DB=meditor
+	  ports:
+		- "5432:5432"
+	ldap:
+	  image: nickstenning/slapd
+	  environment:
+		-  LDAP_DOMAIN=medit.mzk.cz
+		-  LDAP_ORGANISATION="MZK"
+		-  LDAP_ROOTPASS=s3cr3tpassw0rd
+	  volumes:
+		- /data/meditor/ldap/etc:/etc/ldap/slapd.d
+		- /data/meditor/ldap/ldap:/var/lib/ldap/
+	  ports:
+		- "389:389"
+	phpldapadmin:
+	  image: windfisch/phpldapadmin
+	  links:
+		- ldap:ldap
+	  environment:
+		-  LDAP_HOST=ldap
+		-  LDAP_BASE_DN=dc=medit,dc=mzk,dc=cz
+		-  LDAP_LOGIN_DN=cn=admin,dc=medit,dc=mzk,dc=cz
+	  ports:
+		- "444:443"
+
+
+
