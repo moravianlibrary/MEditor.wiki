@@ -15,7 +15,8 @@ V domácím adresáři se nachází složka .meditor, která obsahuje kofigurač
 
 Do souboru vložíme tento obsah. Pro klíč krameriusPassword= musíme nastavit heslo do Krameria. Kramerius běží lokálně v Docker kontejneru, více informací níže.
 
-`#configuration file for module metadata editor
+> 
+#configuration file for module metadata editor
 #Thu May 21 08:27:29 CEST 2015
 inputQueue=/home/rumanekm/.meditor/import
 identities=ldap
@@ -42,5 +43,5 @@ ocr.abbySoapUrl=http://ocr/
 z39.50Profile=
 z39.50Host=82.144.144.53
 z39.50Port =9998
-z39.50Base=`
+z39.50Base=
 
