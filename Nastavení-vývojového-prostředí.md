@@ -1,6 +1,6 @@
 # Nastavení projektu v IntelliJ IDEA
 Stáhneme se zdrojové kódy z Gitu:
-`git clone https://github.com/moravianlibrary/MEditor.git`
+    $ git clone https://github.com/moravianlibrary/MEditor.git
 
 Do IDEI importujeme staženou složku projektu.
 
@@ -58,15 +58,13 @@ A nahrajeme do něj tento obsah.
 	loginAttribute=uid
 
 ## Zprovoznění Docker kontejneru potřebných pro běh Meditoru
-V domovském adresáři si vytvoříme složku medit-test-space
+V domovském adresáři si vytvoříme složku medit-test-space se souborem docker-compose.yml
 
 	$ mkdir ~/medit-test-space
 
-A v ní soubor docker-compose.yml
-
 	$ vim docker-compose.yml
 
-Do souboru nahrajeme tento obsah:
+Do souboru docker-compose.yml nahrajeme tento obsah:
 
 	meditorPostgres:
 	  image: "postgres:9.3"
