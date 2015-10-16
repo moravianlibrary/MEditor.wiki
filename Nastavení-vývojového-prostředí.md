@@ -4,4 +4,7 @@ Stáhneme se zdrojové kódy z Gitu:
 
 Do IDEI importujeme staženou složku projektu.
 
-Nastavíme sestavení projektu. Projekt používá Maven, přidáme přes edit configurations Maven. Do pole command line přidáme `clean install`
+Nastavíme sestavení projektu. Projekt používá Maven, přes `edit configurations` přidáme Maven. Do pole command line napíšeme `clean install`
+
+![](http://i.imgur.com/Tl2tp01.png)
+
