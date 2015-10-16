@@ -1,2 +1,5 @@
 # Nastavní projektu v IntelliJ IDEA
-Přes git clone stáhneme projekt. Do IDEI importujeme složku projektu. 
+Stáhneme se zdrojové kódy z Gitu:
+`git clone https://github.com/moravianlibrary/MEditor.git`
+
+Do IDEI importujeme staženou složku projektu. 
