@@ -12,7 +12,9 @@ Pro běh projektu přidáme `GWT configurations` takto:
 ![](http://i.imgur.com/VNFm1ws.png)
 
 V domácím adresáři se nachází složka .meditor, která obsahuje kofigurační soubory.
+
     $ vim ~/.meditor/configuration.properties
+
 Do souboru vložíme `configuration.properties` tento obsah. Pro klíč krameriusPassword= musíme nastavit heslo do Krameria. Kramerius běží lokálně v Docker kontejneru, více informací níže.
 
 	#configuration file for module metadata editor
