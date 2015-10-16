@@ -8,3 +8,7 @@ Nastavíme sestavení projektu. Projekt používá Maven, přes `edit configurat
 
 ![](http://i.imgur.com/Tl2tp01.png)
 
+Pro běh projektu přidáme `GWT configurations` takto:
+![](http://i.imgur.com/VNFm1ws.png)
+
+
