@@ -96,6 +96,9 @@ Docker kontejner spustíme příkazem:
 
 	$ sudo docker-compose up -d
 
+## Vytvoření uživatele v LDAP
+Podle [této stránky](https://github.com/moravianlibrary/MEditor/wiki/P%C5%99id%C3%A1v%C3%A1n%C3%AD-u%C5%BEivatel%C5%AF-v-aplikaci-phpldapadmin) je potřeba v LDAP založit nového uživatele. Bez vytvořeného uživatele aplikace po kliknutí na přihlášní spadne (bug). 
+
 ## Nastavení projektu v IntelliJ IDEA
 
 Otevřeme si IntelliJ IDEA a importujeme staženou složku projektu.
