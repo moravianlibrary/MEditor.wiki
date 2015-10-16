@@ -1,24 +1,17 @@
 # Nastavení projektu v IntelliJ IDEA
-Stáhneme se zdrojové kódy z Gitu:
+Stáhneme si zdrojové kódy z Gitu:
 
     $ git clone https://github.com/moravianlibrary/MEditor.git
 
-Otevřeme si IntelliJ IDEA a importujeme staženou složku projektu.
+V domácím adresáři vytvoříme složku .meditor, kam nahrajeme konfigurační soubory.
 
-![](http://i.imgur.com/6P6Bhge.png)
+    $ mkdir ~/.meditor
 
-Nastavíme sestavení projektu. Projekt používá Maven, přes `edit configurations...` přidáme Maven. Do pole command line napíšeme `clean install`
-
-![](http://i.imgur.com/Tl2tp01.png)
-
-Pro běh projektu přidáme `GWT configurations` takto:
-![](http://i.imgur.com/VNFm1ws.png)
-
-V domácím adresáři se nachází složka .meditor, která obsahuje konfigurační soubory (pokud ne, tak ji vytvoříme). V ní vytvoříme soubor configuration.properties.
+V ní vytvoříme soubor configuration.properties
 
     $ vim ~/.meditor/configuration.properties
 
-Do souboru vložíme tento obsah. Pro klíč krameriusPassword= musíme nastavit heslo do Krameria. Kramerius běží lokálně v Docker kontejneru, více informací níže.
+Do souboru configuration.properties vložíme tento obsah. Pro klíč krameriusPassword= musíme nastavit heslo do Krameria. Kramerius běží lokálně v Docker kontejneru, viz níže
 
 	#configuration file for module metadata editor
 	#Thu May 21 08:27:29 CEST 2015
@@ -99,4 +92,25 @@ Do souboru docker-compose.yml nahrajeme tento obsah:
 	  ports:
 		- "444:443"
 
+Docker kontejner spustíme příkazem:
 
+	$ sudo docker-compose up -d
+
+Otevřeme si IntelliJ IDEA a importujeme staženou složku projektu.
+
+![](http://i.imgur.com/6P6Bhge.png)
+
+Nastavíme sestavení projektu. Projekt používá Maven, přes `edit configurations...` přidáme Maven. Do pole command line napíšeme `clean install`
+
+![](http://i.imgur.com/Tl2tp01.png)
+
+Spustíme build projektu
+
+![](http://i.imgur.com/kXm2SCz.png)
+
+Pro běh projektu přidáme v Idei`GWT configurations` takto:
+![](http://i.imgur.com/VNFm1ws.png)
+
+Spustíme tuto konfiguraci, Medit by se měl spustit.
+
+![](http://i.imgur.com/Ac3wYqv.png)
