@@ -1,4 +1,4 @@
-# Nastavení projektu v IntelliJ IDEA
+## Stažení projektu a nastavení konfiguračních souborů
 Stáhneme si zdrojové kódy z Gitu:
 
     $ git clone https://github.com/moravianlibrary/MEditor.git
@@ -53,7 +53,7 @@ A nahrajeme do něj tento obsah.
 	userDN=dc=medit,dc=mzk,dc=cz
 	loginAttribute=uid
 
-## Docker kontejneru s komponentami pro běh Meditoru
+## Docker kontejner s komponentami pro běh Meditoru
 V domovském adresáři si vytvoříme složku medit-test-space se souborem docker-compose.yml
 
 	$ mkdir ~/medit-test-space
@@ -95,6 +95,8 @@ Do souboru docker-compose.yml nahrajeme tento obsah:
 Docker kontejner spustíme příkazem:
 
 	$ sudo docker-compose up -d
+
+## Nastavení projektu v IntelliJ IDEA
 
 Otevřeme si IntelliJ IDEA a importujeme staženou složku projektu.
 
