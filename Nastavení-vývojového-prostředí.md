@@ -1,8 +1,11 @@
 # Nastavení projektu v IntelliJ IDEA
 Stáhneme se zdrojové kódy z Gitu:
+
     $ git clone https://github.com/moravianlibrary/MEditor.git
 
-Do IDEI importujeme staženou složku projektu.
+Otevřeme si IntelliJ IDEA a importujeme staženou složku projektu.
+
+![](http://i.imgur.com/6P6Bhge.png)
 
 Nastavíme sestavení projektu. Projekt používá Maven, přes `edit configurations...` přidáme Maven. Do pole command line napíšeme `clean install`
 
@@ -11,7 +14,7 @@ Nastavíme sestavení projektu. Projekt používá Maven, přes `edit configurat
 Pro běh projektu přidáme `GWT configurations` takto:
 ![](http://i.imgur.com/VNFm1ws.png)
 
-V domácím adresáři se nachází složka .meditor, která obsahuje konfigurační soubory. Vytvoříme soubor configuration.properties.
+V domácím adresáři se nachází složka .meditor, která obsahuje konfigurační soubory (pokud ne, tak ji vytvoříme). V ní vytvoříme soubor configuration.properties.
 
     $ vim ~/.meditor/configuration.properties
 
@@ -57,7 +60,7 @@ A nahrajeme do něj tento obsah.
 	userDN=dc=medit,dc=mzk,dc=cz
 	loginAttribute=uid
 
-## Zprovoznění Docker kontejneru potřebných pro běh Meditoru
+## Docker kontejneru s komponentami pro běh Meditoru
 V domovském adresáři si vytvoříme složku medit-test-space se souborem docker-compose.yml
 
 	$ mkdir ~/medit-test-space
@@ -95,6 +98,5 @@ Do souboru docker-compose.yml nahrajeme tento obsah:
 		-  LDAP_LOGIN_DN=cn=admin,dc=medit,dc=mzk,dc=cz
 	  ports:
 		- "444:443"
-
 
 
