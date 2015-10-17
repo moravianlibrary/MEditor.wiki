@@ -1,0 +1,1 @@
+V případě Fifefoxu verze 41, je nutné změnit konfigurační dom.url.getters_decode_hash (v about:config) (https://github.com/moravianlibrary/MEditor/issues/38)
