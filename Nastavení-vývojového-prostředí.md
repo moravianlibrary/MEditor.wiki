@@ -54,6 +54,8 @@ A nahrajeme do něj tento obsah.
 	loginAttribute=uid
 
 ## Docker kontejner s komponentami pro běh Meditoru
+Pro usnadnění rozjetí služeb nutných pro provoz Meditoru, využijeme nástroje [Docker](https://www.docker.com/) a [Docker-compose](https://docs.docker.com/compose/).
+
 V domovském adresáři si vytvoříme složku medit-test-space se souborem docker-compose.yml
 
 	$ mkdir ~/medit-test-space
