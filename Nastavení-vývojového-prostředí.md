@@ -7,11 +7,11 @@ V domácím adresáři vytvoříme složku .meditor, kam nahrajeme konfiguračn�
 
     $ mkdir ~/.meditor
 
-V ní vytvoříme soubor configuration.properties
+Ve složce .meditor vytvoříme soubor configuration.properties
 
     $ vim ~/.meditor/configuration.properties
 
-Do souboru configuration.properties vložíme tento obsah. Pro klíč krameriusPassword= musíme nastavit heslo do Krameria. Kramerius běží lokálně v Docker kontejneru, viz níže
+Do souboru configuration.properties vložíme tento obsah. Pro klíč krameriusPassword= musíme nastavit heslo do Krameria. Kramerius běží lokálně v Docker kontejneru (viz níže).
 
 	#configuration file for module metadata editor
 	#Thu May 21 08:27:29 CEST 2015
@@ -46,15 +46,15 @@ Vytvoříme soubor ldap.properties.
 
     $ vim ~/.meditor/ldap.properties
 
-A nahrajeme do něj tento obsah.
+Do souboru ldap.properties zapíšeme tyto řádky.
 
 	url=ldap://localhost:389
 	base=dc=medit,dc=mzk,dc=cz
 	userDN=dc=medit,dc=mzk,dc=cz
 	loginAttribute=uid
 
-## Docker kontejner s komponentami pro běh Meditoru
-Pro usnadnění rozjetí služeb nutných pro provoz Meditoru, využijeme nástroje [Docker](https://www.docker.com/) a [Docker-compose](https://docs.docker.com/compose/).
+## Docker kontejner s komponentami pro běh MEditoru
+Pro snadné spuštění služeb nutných pro provoz MEditoru, využijeme nástroje [Docker](https://www.docker.com/) a [Docker-compose](https://docs.docker.com/compose/).
 
 V domovském adresáři si vytvoříme složku medit-test-space se souborem docker-compose.yml
 
@@ -62,7 +62,7 @@ V domovském adresáři si vytvoříme složku medit-test-space se souborem dock
 
 	$ vim docker-compose.yml
 
-Do souboru docker-compose.yml nahrajeme tento obsah:
+Do souboru docker-compose.yml vložíme tyto řádky:
 
 	meditorPostgres:
 	  image: "postgres:9.3"
@@ -99,7 +99,7 @@ Docker kontejner spustíme příkazem:
 	$ sudo docker-compose up -d
 
 ## Vytvoření uživatele v LDAP
-Podle [této stránky](https://github.com/moravianlibrary/MEditor/wiki/P%C5%99id%C3%A1v%C3%A1n%C3%AD-u%C5%BEivatel%C5%AF-v-aplikaci-phpldapadmin) je potřeba v LDAP založit nového uživatele. Bez vytvořeného uživatele aplikace po kliknutí na přihlášní spadne (bug). 
+Podle [této stránky](https://github.com/moravianlibrary/MEditor/wiki/P%C5%99id%C3%A1v%C3%A1n%C3%AD-u%C5%BEivatel%C5%AF-v-aplikaci-phpldapadmin) je potřeba v LDAP založit nového uživatele. Bez vytvořeného uživatele aplikace po kliknutí na přihlášení vrátí chybu 404 (bug). 
 
 ## Nastavení projektu v IntelliJ IDEA
 
@@ -118,6 +118,6 @@ Spustíme build projektu
 Pro běh projektu přidáme v Idei`GWT configurations` takto:
 ![](http://i.imgur.com/VNFm1ws.png)
 
-Spustíme tuto konfiguraci, Medit by se měl spustit.
+Spustíme tuto konfiguraci, MEdit by se měl spustit.
 
 ![](http://i.imgur.com/Ac3wYqv.png)
