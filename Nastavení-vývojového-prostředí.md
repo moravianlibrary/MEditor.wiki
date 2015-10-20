@@ -1,9 +1,9 @@
-## GWT development plugin pro Firefox 24
+## GWT development plugin pro Firefox 26
 [GWT development plugin](http://www.gwtproject.org/missing-plugin/) nefunguje na Linuxu pro Chrome. Ve Firefoxu funguje jen pro starší verze.
 
 ![](http://i.imgur.com/FY6aYfy.png)
 
-Pokud mám 64 bitový Linux, stáhneme si 64 bitový [Firefox 24](https://ftp.mozilla.org/pub/mozilla.org/firefox/releases/24.0/linux-x86_64/en-US/), rozbalíme jej do domovského adresáře. Spustíme Firefox:
+Pokud mám 64 bitový Linux, stáhneme si 64 bitový [Firefox 26](https://ftp.mozilla.org/pub/mozilla.org/firefox/releases/26.0b8/linux-x86_64/en-US/), rozbalíme jej do domovského adresáře. Spustíme Firefox:
 
     $ cd ~/firefox
     $ ./firefox
