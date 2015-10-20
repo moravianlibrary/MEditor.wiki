@@ -1,3 +1,14 @@
+## GWT development plugin pro Firefox 24
+[GWT development plugin](http://www.gwtproject.org/missing-plugin/) nefunguje na Linuxu pro Chrome. Pro Firefox funguje pouze po [verzi 24](https://goo.gl/cwXqq1).
+
+![](http://i.imgur.com/FY6aYfy.png)
+
+Firefox potřebuje k běhu několik [knihoven](https://www.mozilla.org/en-US/firefox/41.0.2/system-requirements/). 
+
+Chybu `/lib/ld-linux.so.2: bad ELF interpreter: No such file or directory` lze vyřešit instalací knihovny glibc.i686 (dfn je package manager pro Fedoru)
+
+    sudo dnf install glibc.i686    
+
 ## Stažení projektu a nastavení konfiguračních souborů
 Stáhneme si zdrojové kódy z Gitu:
 
@@ -59,6 +70,8 @@ Pro snadné spuštění služeb nutných pro provoz MEditoru, využijeme nástro
 V domovském adresáři si vytvoříme složku medit-test-space se souborem docker-compose.yml
 
 	$ mkdir ~/medit-test-space
+
+	$ cd ~/medit-test-space
 
 	$ vim docker-compose.yml
 
