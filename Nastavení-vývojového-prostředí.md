@@ -1,13 +1,16 @@
 ## GWT development plugin pro Firefox 24
-[GWT development plugin](http://www.gwtproject.org/missing-plugin/) nefunguje na Linuxu pro Chrome. Pro Firefox funguje pouze po [verzi 24](https://goo.gl/cwXqq1).
+[GWT development plugin](http://www.gwtproject.org/missing-plugin/) nefunguje na Linuxu pro Chrome. Ve Firefoxu funguje jen pro starší verze.
 
 ![](http://i.imgur.com/FY6aYfy.png)
 
-Firefox potřebuje k běhu několik [knihoven](https://www.mozilla.org/en-US/firefox/41.0.2/system-requirements/). 
+Pokud mám 64 bitový Linux, stáhneme si 64 bitový [Firefox 24](https://ftp.mozilla.org/pub/mozilla.org/firefox/releases/24.0/linux-x86_64/en-US/), rozbalíme jej do domovského adresáře. Spustíme Firefox:
 
-Chybu `/lib/ld-linux.so.2: bad ELF interpreter: No such file or directory` lze vyřešit instalací knihovny glibc.i686 (dfn je package manager pro Fedoru)
+    $ cd ~/firefox
+    $ ./firefox
 
-    sudo dnf install glibc.i686    
+Zakážeme aktualizace `Edit->Prefences->Advanced->Never check for updates`.
+
+Potom přejdeme na adresu [GWT pluginu](http://www.gwtproject.org/missing-plugin/) a naistalujeme jej.
 
 ## Stažení projektu a nastavení konfiguračních souborů
 Stáhneme si zdrojové kódy z Gitu:
