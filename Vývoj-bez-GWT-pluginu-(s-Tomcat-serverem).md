@@ -1,3 +1,5 @@
+Nainstalujeme a spustíme [Docker komponenty](https://github.com/moravianlibrary/MEditor/wiki/V%C3%BDvoj-s-GWT-pluginem#docker-kontejner-s-komponentami-pro-b%C4%9Bh-meditoru)
+
 Nainstalujeme server Tomcat:
 
     sudo dnf install tomcat   
@@ -19,5 +21,11 @@ Je potřeba vygenerovat [SSL certifikát](https://tomcat.apache.org/tomcat-6.0-d
     $JAVA_HOME/bin/keytool -genkey -alias tomcat -keyalg RSA
 
 
-Tomcat pro Ideu se nastaví takto:
+Nastavíme Tomcat pro Ideu, použijeme tyto VM options:
+
+    -Dfile.encoding=UTF8 -Djava.awt.headless=true -Dfile.encoding=UTF8 -XX:MaxPermSize=1024m -Xms4096m -Xmx8192m
+
+V panelu Deployment přidáme soubor meditor.war, který je ale nachází ve složce target/meditor.war
+
+
 ![](http://i.imgur.com/cHmLNCv.png)
