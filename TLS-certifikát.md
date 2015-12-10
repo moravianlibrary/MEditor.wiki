@@ -1,8 +1,7 @@
-# TLS certifikát
 Cesnet popisuje [kroky pro pro vytvoření certifikátu](https://pki.cesnet.cz/cs/st-guide-tcs-server2.html).
 
 ## Konfigurační souboru pro MZK
-Generátor konfiguračního souboru [https://tcs.cesnet.cz/rcf/](https://tcs.cesnet.cz/rcf/)
+Generátor konfiguračního souboru [https://tcs.cesnet.cz/rcf/](https://tcs.cesnet.cz/rcf/).
 
 	# Toto je konfigurační soubor určený pro vygenerování žádosti o certifikát
 	# pomocí OpenSSL.
@@ -48,19 +47,22 @@ Generátor konfiguračního souboru [https://tcs.cesnet.cz/rcf/](https://tcs.ces
 	DNS.1			= medit.mzk.cz
 	DNS.2			= editor.staff.mzk.cz
 
-Tímto příkazem vygenerujeme privatní klíč - serverkey.pem a žádost o certifikát (což je asi veřejný klíč) - serverreq.pem s našim konfiguračním souborem - server-req.cfg
-
-Přepínač -nodes zajistí, že privátní klíč nebude zašifrován
+#### Vytvoření žádosti o certifikát
 
     $ openssl req -new -nodes -keyout serverkey.pem -out serverreq.pem -config server-req.cfg
 
-Soubor serverreq.pem vložíme do formuláře na Cesnetu, za nějakou dobu nám vygenerují cerfikát, který si stáhneme přes odkaz v mailu.
+* serverkey.pem - náš vytvořený soukromý klíč
+* server-req.cfg - konfigurační soubor
+* serverreq.pem - vytvořená žádost o cerfitikát (asi veřejný klíč)
+* Přepínač _-nodes_ zajistí, že privátní klíč nebude zašifrován.
+
+Soubor _serverreq.pem_ vložíme do formuláře na Cesnetu, za nějakou dobu nám vygenerují certifikát, který si stáhneme přes odkaz v mailu.
 
 ## Instalace certifikátu v Javě (Tomcat)
 
-Je potřeba potřeba vytvořit "úložiště klíčů". Potřebujeme náš soukromý klíč, kořenový certifikát CA a náš certifikát.
+Je potřeba potřeba vytvořit "úložiště klíčů" Java keystore. Potřebujeme náš soukromý klíč, kořenový certifikát CA a podepsaný certifikát.
 
-Zde najdeme [kořenové certifikáty](https://pki.cesnet.cz/cs/ch-tcs-ssl-ca-3-crt-crl.html). Stáhneme celý řetěz certifikátů. V tomto řetězu jsou obsaženy oba dva certifikáty.
+Zde najdeme [kořenové certifikáty](https://pki.cesnet.cz/cs/ch-tcs-ssl-ca-3-crt-crl.html). Stáhneme celý řetěz certifikátů. V tomto řetězu jsou obsaženy oba certifikáty.
 
 ### Import certifikátu a soukromého klíče do Java keystore
 K importu certifikátů do keystore se používá program keytool. Keytool ale neumí importovat soukromý klíč. Použijeme tento [postup](http://stackoverflow.com/a/8224863/1303387)
@@ -81,3 +83,21 @@ K importu certifikátů do keystore se používá program keytool. Keytool ale n
 Je potřeba změnit heslo [chnageit]
 * .keystore - Java keystore soubor
 * server.p12 - vstupn9 pkcs12 soubor
+
+### Nastavení Tomcat serveru
+
+Soubor _.keystore_ nahrajeme do složky /root (jiná složka se dá nastavit v _server.xml_ - viz dále)
+
+Otevřeme soubor _sever.xml_
+
+    $ vim $CATALINA_HOME/conf/server.xml
+
+V souboru _server.xml_ odkomentujeme tyto řádky.
+
+	<Connector port="8443" protocol="org.apache.coyote.http11.Http11NioProtocol"
+		       maxThreads="150" SSLEnabled="true" scheme="https" secure="true"
+		       clientAuth="false" sslProtocol="TLS"
+		       keystoreFile="/root/.keystore"
+		       keystorePass="changeit" />
+
+ Nastavíme heslo k souboru _.keystore_ (které jsme zadávali dříve). Restartujeme Tomcat. [Více o nastavení Tomcatu](https://support.comodo.com/index.php?/Default/Knowledgebase/Article/View/646/17/)
