@@ -62,5 +62,22 @@ Je potřeba potřeba vytvořit "úložiště klíčů". Potřebujeme náš soukr
 
 Zde najdeme [kořenové certifikáty](https://pki.cesnet.cz/cs/ch-tcs-ssl-ca-3-crt-crl.html). Stáhneme celý řetěz certifikátů. V tomto řetězu jsou obsaženy oba dva certifikáty.
 
-### Import soukromého klíče
+### Import certifikátu a soukromého klíče do Java keystore
 K importu certifikátů do keystore se používá program keytool. Keytool ale neumí importovat soukromý klíč. Použijeme tento [postup](http://stackoverflow.com/a/8224863/1303387)
+
+#### 1. Převod x509 certifikátu a soukromého klíče na pkcs12 soubor
+
+    $ openssl pkcs12 -export -in servercert.pem -inkey serverkey.pem -out server.p12 -name meditcert -CAfile chain_TERENA_SSL_CA_3.pem -caname root -chain
+
+* servercer.pem - podepsaný certifikát
+* serverkey.pem - soukromý klíč
+* server.p12 - výstupní pkcs12 soubor
+* chain_TERENA_SSL_CA_3.pem - řetěz kořenových a mezilehlých certifikátů CA
+
+#### 2. Převod pksc12 souboru na JAVA keystore
+
+    $ keytool -importkeystore -deststorepass [changeit] -destkeypass [changeit] -destkeystore .keystore -srckeystore server.p12 -srcstoretype PKCS12 -srcstorepass [changeit] -alias meditcert
+
+Je potřeba změnit heslo [chnageit]
+* .keystore - Java keystore soubor
+* server.p12 - vstupn9 pkcs12 soubor
