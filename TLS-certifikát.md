@@ -1,8 +1,10 @@
 Cesnet popisuje [kroky pro pro vytvoření certifikátu](https://pki.cesnet.cz/cs/st-guide-tcs-server2.html).
 
 ## Konfigurační souboru pro MZK
-Generátor konfiguračního souboru [https://tcs.cesnet.cz/rcf/](https://tcs.cesnet.cz/rcf/).
+Je možné si nechat vygenerovat konfigurační soubor. Generátor konfiguračního souboru [https://tcs.cesnet.cz/rcf/](https://tcs.cesnet.cz/rcf/).
 
+
+####Vygenerovaný konfigurační soubor:
 	# Toto je konfigurační soubor určený pro vygenerování žádosti o certifikát
 	# pomocí OpenSSL.
 	#
@@ -56,7 +58,7 @@ Generátor konfiguračního souboru [https://tcs.cesnet.cz/rcf/](https://tcs.ces
 * serverreq.pem - vytvořená žádost o cerfitikát (asi veřejný klíč)
 * Přepínač _-nodes_ zajistí, že privátní klíč nebude zašifrován.
 
-Soubor _serverreq.pem_ vložíme do formuláře na Cesnetu, za nějakou dobu nám vygenerují certifikát, který si stáhneme přes odkaz v mailu.
+Soubor _serverreq.pem_ vložíme do formuláře na Cesnetu, za nějakou dobu nám vygenerují certifikát, který si stáhneme přes odkaz v mailu. Odkaz ke stažení souboru je již v mailu s potvrzením žádosti (další mail nepřijde).
 
 ## Instalace certifikátu v Javě (Tomcat)
 
@@ -80,7 +82,7 @@ K importu certifikátů do keystore se používá program keytool. Keytool ale n
 
     $ keytool -importkeystore -deststorepass [changeit] -destkeypass [changeit] -destkeystore .keystore -srckeystore server.p12 -srcstoretype PKCS12 -srcstorepass [changeit] -alias meditcert
 
-Je potřeba změnit heslo [chnageit]
+Je potřeba změnit heslo [changeit]
 * .keystore - Java keystore soubor
 * server.p12 - vstupn9 pkcs12 soubor
 
