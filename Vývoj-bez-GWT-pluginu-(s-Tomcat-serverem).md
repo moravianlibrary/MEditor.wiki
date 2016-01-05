@@ -29,3 +29,5 @@ V panelu Deployment přidáme soubor meditor.war, který je ale nachází ve slo
 
 
 ![](http://i.imgur.com/cHmLNCv.png)
+
+Ve složce s instalací Tomcat serveru je potřeba přidat práva zápisu pro složky ```webapps``` a ```logs```. Jinak spuštění aplikace hlásí chybu
