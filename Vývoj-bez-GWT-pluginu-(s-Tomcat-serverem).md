@@ -8,6 +8,9 @@ Idea si kopíruje do složky ~/.idea některé soubory z Tomcatu, takže nastav�
 
     sudo chmod -R a+r /usr/share/tomcat/conf/*
 
+
+Ve složce s instalací Tomcat serveru je potřeba přidat práva zápisu pro složky ```webapps``` a ```logs```. Jinak spuštění aplikace hlásí chybu
+
 Protože MEdit používá SSL, v souboru server.xml odkomentujeme tyto řádky.
 
     sudo vim /usr/share/tomcat/conf/server.xml
@@ -29,5 +32,3 @@ V panelu Deployment přidáme soubor meditor.war, který je ale nachází ve slo
 
 
 ![](http://i.imgur.com/cHmLNCv.png)
-
-Ve složce s instalací Tomcat serveru je potřeba přidat práva zápisu pro složky ```webapps``` a ```logs```. Jinak spuštění aplikace hlásí chybu
