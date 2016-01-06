@@ -136,6 +136,9 @@ Spustíme build projektu
 ![](http://i.imgur.com/kXm2SCz.png)
 
 Pro běh projektu přidáme v Idei`GWT configurations` takto:
+
+-Xmx4096m -XX:MaxPermSize=512M
+
 ![](http://i.imgur.com/VNFm1ws.png)
 
 Spustíme tuto konfiguraci, MEdit by se měl spustit.
