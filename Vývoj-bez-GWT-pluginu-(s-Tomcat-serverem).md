@@ -15,9 +15,12 @@ Protože MEdit používá SSL, v souboru server.xml odkomentujeme tyto řádky.
 
     sudo vim /usr/share/tomcat/conf/server.xml
         
-    <Connector port="8443" protocol="org.apache.coyote.http11.Http11Protocol"
-               maxThreads="150" SSLEnabled="true" scheme="https" secure="true"
-               clientAuth="false" sslProtocol="TLS" />
+    <Connector
+           protocol="org.apache.coyote.http11.Http11Protocol"
+           port="8443" maxThreads="200"
+           scheme="https" secure="true" SSLEnabled="true"
+           keystoreFile=".keystore" keystorePass="changeit"
+           clientAuth="false" sslProtocol="TLS"/>
 
 Je potřeba vygenerovat [SSL certifikát](https://tomcat.apache.org/tomcat-6.0-doc/ssl-howto.html), který si sami podepíšeme. Jako heslo se použije "changeit", které je výchozí pro Tomcat. Do domovského adresáře se pak zapíše soubor .keystore
 
