@@ -1,5 +1,3 @@
-Build provedeme příkazem ```mvn clean install``` Build funguje pro jen pro JAVA 1.7, pro verzi 1.8 nefunguje. Další informace jsou popsány komentáři v souboru [pom.xml](https://github.com/moravianlibrary/MEditor/blob/master/pom.xml)
-
 **Tip:** Meditor slouží k editaci a vytváření dokumentů v úložiště Fedora Commons. Nad tímto úložištěm je možné provozovat prezentační systém Kramerius, který je možné také prozovat v Dockeru, viz [Provoz Krameria v Dockeru](https://github.com/moravianlibrary/kramerius-docker)
 
 
