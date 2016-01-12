@@ -42,7 +42,6 @@ meditor:
   volumes:
     - /data/meditor:/data/meditor
     - /data/imageserver:/data/imageserver
-    - /data/meditor/.meditor:/root/.meditor/
   ports:
     - "80:8080"
     - "443:8443"
