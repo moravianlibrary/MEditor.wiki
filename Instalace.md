@@ -91,7 +91,7 @@ Je nutné změnit, některé konfigurační direktivy, dle vaší instalace, př
 * hostname - zde vložte doménové jméno meditoru
 * imageServer.url - zde vložte doménový alias pro imageserver
 
-Poté v tomto adresáři spustíme příkaz docker-compose up -d a MEditor je nastartován.
+Poté v tomto adresáři spustíme příkaz ```docker-compose up -d``` a MEditor je nastartován.
 
 [Popis dalších konfiguračních direktiv](https://github.com/moravianlibrary/MEditor/wiki/Configuration-Properties-File)
 
