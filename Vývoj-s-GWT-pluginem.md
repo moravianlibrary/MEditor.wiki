@@ -125,6 +125,8 @@ Otevřeme si IntelliJ IDEA a importujeme staženou složku projektu.
 
 Nastavíme sestavení projektu. Projekt používá Maven, přes `edit configurations...` přidáme Maven. Do pole command line napíšeme `clean install`
 
+Build funguje pro jen pro JAVA 1.7, pro verzi 1.8 nefunguje. V Idei musíme mít pro projekt nastavenou JAVU 1.7 Další informace o build profilech jsou popsány komentáři v souboru [pom.xml](https://github.com/moravianlibrary/MEditor/blob/master/pom.xml)
+
 Pro rychlejší build: 
 * Command line: `clean install -DskipTests`
 * Profiles: `dev`
