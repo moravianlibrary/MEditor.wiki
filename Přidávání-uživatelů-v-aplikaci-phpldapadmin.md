@@ -24,4 +24,5 @@ Formulář person celý vyplníme a na začátku v RDN přepneme na CN.
 Dáme create a potom commit.
 
 ![screen_addvalue](http://i.imgur.com/MftZbSj.png)
-Následně ještě musíme vytvořenou položku otevřít a přidat ji uuidObject pomocí `Add Value`, tam vybereme uidObject a dáme ji stejnou hodnotu jako byla cn v objektu person.
+
+Následně ještě musíme vytvořenou položku otevřít a přidat ji uuidObject pomocí `Add Value`, tam vybereme uidObject a dáme ji stejnou hodnotu jako byla cn v objektu person. `Update object`.
