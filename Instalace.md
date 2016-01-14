@@ -92,7 +92,9 @@ Je nutné změnit, některé konfigurační direktivy, dle vaší instalace, př
 * hostname - zde vložte doménové jméno meditoru
 * imageServer.url - zde vložte doménový alias pro imageserver
 
+[Popis dalších konfiguračních direktiv](https://github.com/moravianlibrary/MEditor/wiki/Configuration-Properties-File)
+
 Poté v tomto adresáři spustíme příkaz ```docker-compose up -d``` a MEditor je nastartován.
 
-[Popis dalších konfiguračních direktiv](https://github.com/moravianlibrary/MEditor/wiki/Configuration-Properties-File)
+Pro přihlášní do Meditoru je nutné vytvořit uživatele přes aplikaci [phpLDAPadmin](https://github.com/moravianlibrary/MEditor/wiki/P%C5%99id%C3%A1v%C3%A1n%C3%AD-u%C5%BEivatel%C5%AF-v-aplikaci-phpldapadmin)
 
