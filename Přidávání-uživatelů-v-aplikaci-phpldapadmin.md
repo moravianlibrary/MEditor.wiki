@@ -1,6 +1,13 @@
-Součastí standardní Docker instalace je server s LDAP a aplikace phpLDAPAdmin ve které je možné vytvářet nové uživatele.
+Součastí standardní Docker instalace je server s LDAP a aplikace phpLDAPadmin ve které je možné vytvářet nové uživatele.
+Do ldapu je nutné se přihlásit,
+heslo najdeme v
+[docker-compose.yml](https://github.com/moravianlibrary/MEditor/wiki/Instalace#docker-composeyml)
+v nastavení kontejneru ```ldap```
 
-Aplikaci phpldapadmin je spuštěna na portu 444. Pustíme ji tedy na adrese https://adresaeditoru/phpldapadmin:444.
+Aplikaci phpLDAPadmin beží jako Docker kontejner se jménem ```phpldapadmin```.
+Nastavení tohoto kontejneru je v souboru [docker-compose.yml](https://github.com/moravianlibrary/MEditor/wiki/Instalace#docker-composeyml).
+Kontejner ```phpldapadmin``` vystavuje vůči hostujícímu stroji port 444.
+K aplikci tedy přistoupíme na adrese ```https://adresaDockerStroje:444```
 
 ![screen_menu](http://i.imgur.com/EeKXabO.png)
 
