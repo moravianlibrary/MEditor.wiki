@@ -60,7 +60,7 @@ meditor:
   links:
     - meditorPostgres:meditorPostgres
 meditorPostgres:
-  image: "postgres:9.3"
+  image: "postgres:9.5"
   restart: always
   environment:
     - POSTGRES_USER=meditor
