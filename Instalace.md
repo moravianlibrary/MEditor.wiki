@@ -10,6 +10,7 @@ MEditor se skládá z několik komponent, které jsou baleny v kontejnerech pomo
 - datový oddíl připojený na mountpoint /data - 100 GB
 - jakýkoliv 64-bitový Linux na který jde nainstalovat Docker
 
+## Docker-compose.yml
 Poté co nainstalujeme balíky Dockeru a Docker-compose, si například v adresáři /root/meditor/ vytvoříme soubor docker-compose.yml s obsahem:
 
 <pre>
