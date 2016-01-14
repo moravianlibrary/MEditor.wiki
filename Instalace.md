@@ -1,7 +1,7 @@
-**Tip:** Meditor slouží k editaci a vytváření dokumentů v úložiště Fedora Commons. Nad tímto úložištěm je možné provozovat prezentační systém Kramerius, který je možné také prozovat v Dockeru, viz [Provoz Krameria v Dockeru](https://github.com/moravianlibrary/kramerius-docker)
+Meditor slouží k editaci a vytváření dokumentů v úložiště Fedora Commons. Nad tímto úložištěm je možné provozovat prezentační systém Kramerius, který je možné také [prozovat v Dockeru](https://github.com/moravianlibrary/kramerius-docker).
 
 
-MEditor se skládá z několik komponent, které jsou baleny v kontejnerech pomocí [Dockeru](https://www.docker.com/). Tyto kontejnery jsou potom spojeny pomocí nástroje [Docker-compose](https://docs.docker.com/compose/)
+Meditor se skládá z několik komponent, které jsou baleny v kontejnerech pomocí [Dockeru](https://www.docker.com/). Tyto kontejnery jsou potom spojeny pomocí nástroje [Docker Compose](https://docs.docker.com/compose/)
 
 **Doporučené požadavky**
 - 2 jádra
@@ -10,8 +10,19 @@ MEditor se skládá z několik komponent, které jsou baleny v kontejnerech pomo
 - datový oddíl připojený na mountpoint /data - 100 GB
 - jakýkoliv 64-bitový Linux na který jde nainstalovat Docker
 
+## Instalace Dockeru
+Nainstalujeme [Docker](https://docs.docker.com/engine/installation/) a [docker-compose](https://docs.docker.com/compose/install/).
+
 ## Docker-compose.yml
-Poté co nainstalujeme balíky Dockeru a Docker-compose, si například v adresáři /root/meditor/ vytvoříme soubor docker-compose.yml s obsahem:
+V libovolném adresáři vytvoříme soubor ```docker-compose.yml``` 
+
+    $ mkdir meditor
+
+    $ cd meditor
+
+    $ vim docker-compose.yml
+
+Do souboru ```docker-compose.yml``` zkopírujeme následující obsah:
 
 <pre>
 meditor:
@@ -82,19 +93,25 @@ phpldapadmin:
 
 Je nutné změnit, některé konfigurační direktivy, dle vaší instalace, především:
 
-* fedoraHost
-* fedoraLogin
-* fedoraPassword
-* fedoraVersion
-* krameriusHost
-* krameriusLogin
-* krameriusPassword
-* hostname - zde vložte doménové jméno meditoru
-* imageServer.url - zde vložte doménový alias pro imageserver
+* ```fedoraHost```
+* ```fedoraLogin```
+* ```fedoraPassword```
+* ```fedoraVersion```
+* ```krameriusHost```
+* ```krameriusLogin```
+* ```krameriusPassword```
+* ```hostname``` - doménové jméno Meditoru
+* ```imageServer.url``` - doménový alias pro imageserver
 
 [Popis dalších konfiguračních direktiv](https://github.com/moravianlibrary/MEditor/wiki/Configuration-Properties-File)
 
-Poté v tomto adresáři spustíme příkaz ```docker-compose up -d``` a MEditor je nastartován.
 
+### Spuštění Meditoru
+V adresáři se souborem ```docker-compose.yml``` spustíme Meditor:
+
+    $ docker-compose up -d
+
+
+## Vytvoření uživatele
 Pro přihlášní do Meditoru je nutné vytvořit uživatele přes aplikaci [phpLDAPadmin](https://github.com/moravianlibrary/MEditor/wiki/P%C5%99id%C3%A1v%C3%A1n%C3%AD-u%C5%BEivatel%C5%AF-v-aplikaci-phpldapadmin)
 
