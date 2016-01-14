@@ -58,7 +58,8 @@ meditor:
     - "80:8080"
     - "443:8443"
   links:
-    - meditorPostgres:meditorPostgres
+    - meditorPostgres
+    - ldap
 meditorPostgres:
   image: "postgres:9.5"
   restart: always
@@ -82,7 +83,7 @@ ldap:
 phpldapadmin:
   image: windfisch/phpldapadmin
   links:
-    - ldap:ldap
+    - ldap
   environment:
     -  LDAP_HOST=ldap
     -  LDAP_BASE_DN=dc=medit,dc=mzk,dc=cz
