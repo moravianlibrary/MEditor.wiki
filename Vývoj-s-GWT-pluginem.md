@@ -82,7 +82,6 @@ Do souboru docker-compose.yml vložíme tyto řádky:
 
     meditorPostgres:
       image: "postgres:9.3"
-      restart: always
       environment:
       - POSTGRES_USER=meditor
       - POSTGRES_PASSWORD=meditor
@@ -91,7 +90,6 @@ Do souboru docker-compose.yml vložíme tyto řádky:
       - "5432:5432"
     ldap:
       image: nickstenning/slapd
-      restart: always
       environment:
       -  LDAP_DOMAIN=medit.mzk.cz
       -  LDAP_ORGANISATION="MZK"
@@ -103,7 +101,6 @@ Do souboru docker-compose.yml vložíme tyto řádky:
       - "389:389"
     phpldapadmin:
       image: windfisch/phpldapadmin
-      restart: always
       links:
       - ldap
       environment:
