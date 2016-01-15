@@ -80,38 +80,40 @@ V domovském adresáři si vytvoříme složku medit-test-space se souborem dock
 
 Do souboru docker-compose.yml vložíme tyto řádky:
 
-	meditorPostgres:
-	  image: "postgres:9.3"
-          restart: always
-	  environment:
-		- POSTGRES_USER=meditor
-		- POSTGRES_PASSWORD=meditor
-		- POSTGRES_DB=meditor
-	  ports:
-		- "5432:5432"
-	ldap:
-	  image: nickstenning/slapd
-          restart: always
-	  environment:
-		-  LDAP_DOMAIN=medit.mzk.cz
-		-  LDAP_ORGANISATION="MZK"
-		-  LDAP_ROOTPASS=s3cr3tpassw0rd
-	  volumes:
-		- /data/meditor/ldap/etc:/etc/ldap/slapd.d
-		- /data/meditor/ldap/ldap:/var/lib/ldap/
-	  ports:
-		- "389:389"
-	phpldapadmin:
-	  image: windfisch/phpldapadmin
-          restart: always
-	  links:
-		- ldap:ldap
-	  environment:
-		-  LDAP_HOST=ldap
-		-  LDAP_BASE_DN=dc=medit,dc=mzk,dc=cz
-		-  LDAP_LOGIN_DN=cn=admin,dc=medit,dc=mzk,dc=cz
-	  ports:
-		- "444:443"
+    meditorPostgres:
+      image: "postgres:9.3"
+      restart: always
+      environment:
+      - POSTGRES_USER=meditor
+      - POSTGRES_PASSWORD=meditor
+      - POSTGRES_DB=meditor
+      ports:
+      - "5432:5432"
+    ldap:
+      image: nickstenning/slapd
+      restart: always
+      environment:
+      -  LDAP_DOMAIN=medit.mzk.cz
+      -  LDAP_ORGANISATION="MZK"
+      -  LDAP_ROOTPASS=s3cr3tpassw0rd
+      volumes:
+      - /data/meditor/ldap/etc:/etc/ldap/slapd.d
+      - /data/meditor/ldap/ldap:/var/lib/ldap/
+      ports:
+      - "389:389"
+    phpldapadmin:
+      image: windfisch/phpldapadmin
+      restart: always
+      links:
+      - ldap
+      environment:
+      -  LDAP_HOST=ldap
+      -  LDAP_BASE_DN=dc=medit,dc=mzk,dc=cz
+      -  LDAP_LOGIN_DN=cn=admin,dc=medit,dc=mzk,dc=cz
+      ports:
+      - "444:443"
+
+
 
 Docker kontejner spustíme příkazem:
 
