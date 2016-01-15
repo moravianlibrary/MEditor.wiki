@@ -54,6 +54,7 @@ meditor:
   volumes:
     - /data/meditor:/data/meditor
     - /data/imageserver:/data/imageserver
+    - /data/meditor/import:/data/meditor/import
   ports:
     - "80:8080"
     - "443:8443"
@@ -91,6 +92,8 @@ phpldapadmin:
   ports:
     - "444:443"
 </pre>
+
+Obrázky pro Meditor se nahrávají do složky `/data/meditor/import` (na hostujícím Docker stroji). Viz nastavení `volumes:` Meditor kontejneru.
 
 Je nutné změnit, některé konfigurační direktivy, dle vaší instalace, především:
 
