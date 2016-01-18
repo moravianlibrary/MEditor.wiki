@@ -3,7 +3,7 @@
 
 ![](http://i.imgur.com/FY6aYfy.png)
 
-Pokud mám 64 bitový Linux, stáhneme si 64 bitový [Firefox 26](https://ftp.mozilla.org/pub/mozilla.org/firefox/releases/26.0b8/linux-x86_64/en-US/), rozbalíme jej do domovského adresáře. Spustíme Firefox:
+Pro Linux si stáhneme 64 bitový [Firefox 26](https://ftp.mozilla.org/pub/mozilla.org/firefox/releases/26.0b8/linux-x86_64/en-US/), rozbalíme jej do domovského adresáře. Spustíme Firefox:
 
     $ cd ~/firefox
     $ ./firefox
