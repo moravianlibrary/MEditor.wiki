@@ -145,6 +145,6 @@ Pro běh projektu přidáme v Idei`GWT configurations` takto:
 
 ![](http://i.imgur.com/VNFm1ws.png)
 
-Spustíme tuto konfiguraci, MEdit by se měl spustit.
+Spustíme tuto konfiguraci.
 
 ![](http://i.imgur.com/Ac3wYqv.png)
