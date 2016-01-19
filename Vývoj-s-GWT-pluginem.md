@@ -74,9 +74,9 @@ Pro snadné spuštění služeb nutných pro provoz MEditoru, využijeme nástro
 
 V domovském adresáři si vytvoříme složku medit-test-space se souborem docker-compose.yml
 
-	$ mkdir ~/medit-test-space
+	$ mkdir ~/medit-docker-components
 
-	$ cd ~/medit-test-space
+	$ cd ~/medit-docker-components
 
 	$ vim docker-compose.yml
 
@@ -112,11 +112,9 @@ Do souboru docker-compose.yml vložíme tyto řádky:
       ports:
       - "444:443"
 
-
-
 Docker kontejner spustíme příkazem:
 
-	$ sudo docker-compose up -d
+	$ docker-compose up -d
 
 ## Vytvoření uživatele v LDAP
 Podle [této stránky](https://github.com/moravianlibrary/MEditor/wiki/P%C5%99id%C3%A1v%C3%A1n%C3%AD-u%C5%BEivatel%C5%AF-v-aplikaci-phpldapadmin) je potřeba v LDAP založit nového uživatele. Bez vytvořeného uživatele aplikace po kliknutí na přihlášení vrátí chybu 404 (bug). 
