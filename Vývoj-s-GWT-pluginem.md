@@ -69,6 +69,12 @@ Do souboru ldap.properties zapíšeme tyto řádky.
 	userDN=dc=medit,dc=mzk,dc=cz
 	loginAttribute=uid
 
+Ve složce .meditor vytvoříme složku xml
+
+    $ mkdir ~/.meditor/xml
+
+Do složky `xml` nakopírujeme [tyto soubory](https://github.com/moravianlibrary/MEditor/tree/d001cd5e72ee917680b46aca6aca84014592b607/editor-common/editor-common-server/src/test/resources)  
+
 ## Docker kontejner s komponentami pro běh MEditoru
 Pro snadné spuštění služeb nutných pro provoz MEditoru, využijeme nástroje [Docker](https://www.docker.com/) a [Docker-compose](https://docs.docker.com/compose/).
 
