@@ -56,6 +56,8 @@ Do souboru configuration.properties vložíme tento obsah. Pro klíč krameriusP
 	z39.50Port =9998
 	z39.50Base=
 
+Zadáme heslo do krameria pro položku `krameriusPassword=***`. Případně upravíme další položky.
+
 Vytvoříme soubor ldap.properties.
 
     $ vim ~/.meditor/ldap.properties
