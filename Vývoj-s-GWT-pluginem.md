@@ -29,7 +29,7 @@ Do souboru configuration.properties vložíme tento obsah. Pro klíč krameriusP
 
 	#configuration file for module metadata editor
 	#Thu May 21 08:27:29 CEST 2015
-	inputQueue=~/import
+	inputQueue=/tmp/import
 	identities=ldap
 	dbName=meditor
 	dbHost=localhost
