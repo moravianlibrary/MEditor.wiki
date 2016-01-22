@@ -1,21 +1,12 @@
-## GWT development plugin pro Firefox 26
-[GWT development plugin](http://www.gwtproject.org/missing-plugin/) nefunguje na Linuxu pro Chrome. Ve Firefoxu funguje jen pro starší verze.
-
-![](http://i.imgur.com/FY6aYfy.png)
-
-Pro Linux si stáhneme 64 bitový [Firefox 26](https://ftp.mozilla.org/pub/mozilla.org/firefox/releases/26.0b8/linux-x86_64/en-US/), rozbalíme jej do domovského adresáře. Spustíme Firefox:
-
-    $ cd ~/firefox
-    $ ./firefox
-
-Zakážeme aktualizace `Edit->Prefences->Advanced->Never check for updates`.
-
-Potom přejdeme na adresu [GWT pluginu](http://www.gwtproject.org/missing-plugin/) a naistalujeme jej.
-
 ## Stažení projektu a nastavení konfiguračních souborů
 Stáhneme si zdrojové kódy z Gitu:
 
     $ git clone https://github.com/moravianlibrary/MEditor.git
+
+Pomocí mavenu stáhneme knihovnu smartGwt, pokud příkaz mvn nefunguje, je nutné nainstalovat maven.
+
+    $ mvn com.isomorphic:isc-maven-plugin:install -Dproduct=SMARTGWT -Dlicense=LGPL -DbuildNumber=5.0p -DbuildDate=2015-11-29
+
 
 V domácím adresáři vytvoříme složku .meditor, kam nahrajeme konfigurační soubory.
 
