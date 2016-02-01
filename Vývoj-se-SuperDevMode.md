@@ -134,14 +134,22 @@ Pro rychlejší build:
 
 Spustíme build projektu
 
-![](http://i.imgur.com/kXm2SCz.png)
+## GWT Configuration
 
-Pro běh projektu přidáme v Idei`GWT configurations` takto:
+V Idei otevřeme `Run/Debug Configurations`
 
--Xmx4096m -XX:MaxPermSize=512M
+Tlačítkem plus a přidáme `GWT Configuration`
 
-![](http://i.imgur.com/VNFm1ws.png)
+### Nastavení konfigurace
+
+Module: `Meditor-webapp`
+
+Zatrhneme: `Use Super Dev Mode`
+
+GWT Modules to load: `mz.mzk.editor.MEditorDev`
+
+Vm options: `-Xmx4096m -XX:MaxPermSize=512M`
+
+Dev Mode parameters: `-server :ssl -war /home/kreplj/code/moravianlibrary-MEditor/editor-webapp/target/editor-webapp-2.0.0-SNAPSHOT`
 
 Spustíme tuto konfiguraci.
-
-![](http://i.imgur.com/Ac3wYqv.png)
