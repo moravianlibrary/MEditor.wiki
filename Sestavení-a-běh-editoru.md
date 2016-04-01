@@ -1,9 +1,9 @@
 Kroky nutné pro sestavení a běh Editoru
 
 #yaz4j
-Editor používá protokol z39.50 k vyhledání metadat. Pro tento protokol používá knihovnu yaz4j. Yaz4j je JAVA knihovna nad C++ knihovnou (Zoom API). Více informací je popsáno [zde](http://www.indexdata.com/yaz4j)
+Editor používá protokol z39.50 k vyhledání metadat. Protokol z39.50 používá knihovnu Yaz4j. Yaz4j je JAVA knihovna nad C++ knihovnou (Zoom API). Více informací je popsáno [zde](http://www.indexdata.com/yaz4j)
 
-Pro běh editoru je nutné mít C++ knihovnu na JAVA class-path. Tato knihovna je v linuxu .so soubor.
+Pro běh editoru je nutné mít C++ knihovnu (Zoom API) na JAVA class-path. Tato knihovna je v linuxu .so soubor.
 
 .so soubor dostaneme na class-path takto:
 
