@@ -52,4 +52,5 @@ syntax: parameter=value1, value2, ...
   <tr><td><b>createIngestInfoXmlFile</b></td><td>NOT SUPPORTED</td><td></td></tr>
   <tr><td><b>imagesDir</b></td><td>The path to the directory where converted images will be stored</td><td>`~/output/`</td></tr>
   <tr><td><b>identities</b></td><td>NOT SUPPORTED YET</td><td>openid</td></tr>
+  <tr><td><b>superDevMode</b></td><td>Use this setting in development (in your IDE run/debug configuration) to enable superDevMode</td><td>false</td></tr>
 </table>
