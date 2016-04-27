@@ -150,7 +150,9 @@ GWT Modules to load: `mz.mzk.editor.MEditorDev`
 
 Vm options: `-Xmx4096m -XX:MaxPermSize=512M`
 
-Dev Mode parameters: `-war PATH-TO-MEDITOR/moravianlibrary-MEditor/editor-webapp/target/editor-webapp-2.0.0-SNAPSHOT`
+Dev Mode parameters: `-war PATH-TO-MEDITOR/MEditor/editor-webapp/target/editor-webapp-2.0.0-SNAPSHOT`
+
+Start page: `html/login.html`
 
 Environmental variables: `superDevMode=true`
 
