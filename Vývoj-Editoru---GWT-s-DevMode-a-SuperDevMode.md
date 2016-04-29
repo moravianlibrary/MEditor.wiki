@@ -118,11 +118,9 @@ Podle [této stránky](https://github.com/moravianlibrary/MEditor/wiki/P%C5%99id
 
 ## Nastavení projektu v IntelliJ IDEA
 
-Otevřeme si IntelliJ IDEA a importujeme staženou složku projektu.
+Otevřeme si IntelliJ IDEA a importujeme staženou složku Editoru.
 
-![](http://i.imgur.com/6P6Bhge.png)
-
-Nastavíme sestavení projektu. Projekt používá Maven, přes `edit configurations...` přidáme Maven. Do pole command line napíšeme `clean install`
+Nastavíme build projektu. Projekt používá Maven, přes `Edit configurations...` přidáme Maven. Do pole command line napíšeme `clean install`
 
 Build funguje pro jen pro JAVA 1.7, pro verzi 1.8 nefunguje. V Idei musíme mít pro projekt nastavenou JAVU 1.7 Další informace o build profilech jsou popsány komentáři v souboru [pom.xml](https://github.com/moravianlibrary/MEditor/blob/master/pom.xml)
 
@@ -134,26 +132,44 @@ Pro rychlejší build:
 
 Spustíme build projektu
 
-## GWT Configuration
+## GWT Run/Debug Configuration
 
 V Idei otevřeme `Run/Debug Configurations`
 
 Tlačítkem plus a přidáme `GWT Configuration`
 
 ### Nastavení konfigurace
+Takto nastavená Run/Debug konfigurace funguje v IntelliJ IDEA 15.0.2
 
-Module: `Meditor-webapp`
+#### Dev mode
+
+Zatrhneme: `Single instance only`
+
+Module: `editor-webapp`
+
+GWT Modules to load: `cz.mzk.editor.MEditorDev`
+
+VM options: `-Xmx4096m -XX:MaxPermSize=512M`
+
+Open in browser: 'přidáme firefox26'
+
+odstraníme `make`
+
+
+#### SuperDev mode
+
+Zatrhneme: `Single instance only`
+
+Module: `editor-webapp`
 
 Zatrhneme: `Use Super Dev Mode`
 
-GWT Modules to load: `mz.mzk.editor.MEditorDev`
+GWT Modules to load: `cz.mzk.editor.MEditorDev`
 
-Vm options: `-Xmx4096m -XX:MaxPermSize=512M`
+VM options: `-Xmx4096m -XX:MaxPermSize=512M`
 
-Dev Mode parameters: `-war PATH-TO-MEDITOR/MEditor/editor-webapp/target/editor-webapp-2.0.0-SNAPSHOT`
+Dev Mode parameters: *změníme PATH-TO-MEDITOR* `-war PATH-TO-MEDITOR/MEditor/editor-webapp/target/editor-webapp-2.0.0-SNAPSHOT`
 
-Start page: `html/login.html`
+Environmental variables: `superDevMode=true` (configuration property `superDevMode` je popsaná [zde](https://github.com/moravianlibrary/MEditor/wiki/Configuration-Properties-File#parameters))
 
-Environmental variables: `superDevMode=true`
-
-Spustíme tuto konfiguraci.
+odstraníme `make`
