@@ -6,8 +6,10 @@ v nastavení kontejneru ```ldap``` Aktuálně nastavené heslo je: s3cr3tpassw0r
 
 Aplikaci phpLDAPadmin beží jako Docker kontejner se jménem ```phpldapadmin```.
 Nastavení tohoto kontejneru je v souboru [docker-compose.yml](https://github.com/moravianlibrary/MEditor/wiki/Instalace#docker-composeyml).
-Kontejner ```phpldapadmin``` vystavuje vůči hostujícímu stroji port 444.
-K aplikci tedy přistoupíme **protokolem https** na adrese ```https://adresaDockerStroje:444```
+Kontejner ```phpldapadmin``` vystavuje vůči hostujícímu stroji (obvykle localhost) port 444.
+K aplikci tedy přistoupíme **protokolem https** na adrese: [https://localhost:444](https://localhost:444)
+
+v 
 
 ![screen_menu](http://i.imgur.com/EeKXabO.png)
 
