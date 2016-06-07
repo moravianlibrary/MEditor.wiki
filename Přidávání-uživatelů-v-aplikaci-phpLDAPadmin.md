@@ -1,13 +1,13 @@
-Součastí standardní Docker instalace je server s LDAP a aplikace phpLDAPadmin ve které je možné vytvářet nové uživatele.
-Do ldapu je nutné se přihlásit,
-heslo najdeme v
-[docker-compose.yml](https://github.com/moravianlibrary/MEditor/wiki/Instalace#docker-composeyml)
-v nastavení kontejneru ```ldap``` Aktuálně nastavené heslo je: s3cr3tpassw0rd
-
-Aplikaci phpLDAPadmin beží jako Docker kontejner se jménem ```phpldapadmin```.
+Součastí standardní Docker instalace je server s LDAP a aplikace phpLDAPadmin ve které je možné vytvářet nové uživatele. Aplikaci phpLDAPadmin beží jako Docker kontejner se jménem `phpldapadmin`.
 Nastavení tohoto kontejneru je v souboru [docker-compose.yml](https://github.com/moravianlibrary/MEditor/wiki/Instalace#docker-composeyml).
-Kontejner ```phpldapadmin``` vystavuje vůči hostujícímu stroji (obvykle localhost) port 444.
-K aplikci tedy přistoupíme **protokolem https** na adrese: [https://localhost:444](https://localhost:444)
+
+Kontejner `phpldapadmin` vystavuje vůči hostujícímu stroji (obvykle localhost) port 444.
+K aplikci tedy přistoupíme **protokolem https** na adrese: [https://localhost:444](https://localhost:444) 
+
+Heslo do `Ldapu` najdeme v 
+[docker-compose.yml](https://github.com/moravianlibrary/MEditor/wiki/Instalace#docker-composeyml)
+v nastavení kontejneru `ldap` Aktuálně nastavené heslo je: s3cr3tpassw0rd
+
 
 ![screen_menu](http://i.imgur.com/EeKXabO.png)
 
