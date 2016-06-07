@@ -23,6 +23,11 @@ Formulář person celý vyplníme a na začátku v RDN přepneme na CN.
 
 Dáme create a potom commit.
 
-![screen_addvalue](http://i.imgur.com/MftZbSj.png)
+### Přidání objectClass
 
-Následně ještě musíme vytvořenou položku otevřít a přidat ji uuidObject pomocí `Add Value`, tam vybereme uidObject a dáme ji stejnou hodnotu jako byla cn v objektu person. Potvrdíme tlačítkem `Update object`.
+1. Ve stromovém menu vlevo otevřeme uživatele `medit` 
+2. Pod nadpisem objectClass (obr. dole) klikneme na odkaz `add value`
+3. Ze seznamu vybereme `uidObject` a dáme mu stejnou hodnotu `medit` (musí být stejná hodnota jako `cn` v objektu person) .
+4. Potvrdíme tlačítkem `Update object`.
+
+![screen_addvalue](http://i.imgur.com/MftZbSj.png)
