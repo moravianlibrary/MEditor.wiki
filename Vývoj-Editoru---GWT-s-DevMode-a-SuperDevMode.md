@@ -158,6 +158,10 @@ odstraníme `make`
 
 #### SuperDev mode
 
+SuperDevMode nefunguje s `https`. Je nutné jej pro vývoj vypnout 
+[tady](https://github.com/moravianlibrary/MEditor/blob/master/editor-webapp/src/main/webapp/WEB-INF/applicationContext.xml#L30) a 
+[tady](https://github.com/moravianlibrary/MEditor/blob/master/editor-security/src/main/security/applicationContext.xml#L30).
+
 Zatrhneme: `Single instance only`
 
 Module: `editor-webapp`
@@ -170,6 +174,6 @@ VM options: `-Xmx4096m -XX:MaxPermSize=512M`
 
 Dev Mode parameters: *změníme PATH-TO-MEDITOR* `-war PATH-TO-MEDITOR/MEditor/editor-webapp/target/editor-webapp-2.0.0-SNAPSHOT`
 
-Environmental variables: `superDevMode=true` (configuration property `superDevMode` je popsaná [zde](https://github.com/moravianlibrary/MEditor/wiki/Configuration-Properties-File#parameters))
+**Environmental variables**: `superDevMode=true` (configuration property `superDevMode` je popsaná [zde](https://github.com/moravianlibrary/MEditor/wiki/Configuration-Properties-File#parameters))
 
 odstraníme `make`
