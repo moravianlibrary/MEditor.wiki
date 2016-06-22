@@ -117,7 +117,7 @@ Docker kontejner spustíme příkazem:
 Podle [této stránky](https://github.com/moravianlibrary/MEditor/wiki/P%C5%99id%C3%A1v%C3%A1n%C3%AD-u%C5%BEivatel%C5%AF-v-aplikaci-phpldapadmin) je potřeba v LDAP založit nového uživatele. Bez vytvořeného uživatele aplikace po kliknutí na přihlášení vrátí chybu 404 (bug). 
 
 ## Nastavení projektu v IntelliJ IDEA
-Superdevmode funguje v IntelliJ IDEA 15.0.2 Nefunguje nám v IDEA 16
+**Superdevmode funguje v IntelliJ IDEA 15.0.2 Nefunguje nám v IDEA 16**
 
 Otevřeme si IntelliJ IDEA a importujeme staženou složku Editoru.
 
