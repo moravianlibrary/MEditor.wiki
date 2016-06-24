@@ -176,4 +176,6 @@ Dev Mode parameters: *změníme PATH-TO-MEDITOR* `-war PATH-TO-MEDITOR/MEditor/e
 
 **Environmental variables**: `superDevMode=true` (configuration property `superDevMode` je popsaná [zde](https://github.com/moravianlibrary/MEditor/wiki/Configuration-Properties-File#parameters))
 
+Start page: `meditor.html`
+
 odstraníme `make`
