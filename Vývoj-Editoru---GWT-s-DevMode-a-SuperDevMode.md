@@ -142,18 +142,14 @@ Tlačítkem plus a přidáme `GWT Configuration`
 ### Nastavení konfigurace
 
 #### Dev mode
+Dev mode funguje jen ve Firefoxu maximálně do [verze 26](https://ftp.mozilla.org/pub/firefox/releases/). Firefox si při prvním spuštění GWT aplikace stáhne GWT plugin. 
 
-Zatrhneme: `Single instance only`
-
-Module: `editor-webapp`
-
-GWT Modules to load: `cz.mzk.editor.MEditorDev`
-
-VM options: `-Xmx4096m -XX:MaxPermSize=512M`
-
-Open in browser: 'přidáme firefox26'
-
-odstraníme `make`
+* Zatrhneme: `Single instance only`
+* Module: `editor-webapp`
+* GWT Modules to load: `cz.mzk.editor.MEditorDev`
+* VM options: `-Xmx4096m -XX:MaxPermSize=512M`
+* Open in browser: 'přidáme firefox26'
+* odstraníme `make`
 
 
 #### SuperDev mode
@@ -162,20 +158,12 @@ SuperDevMode nefunguje s `https`. Je nutné jej pro vývoj vypnout
 [tady](https://github.com/moravianlibrary/MEditor/blob/master/editor-webapp/src/main/webapp/WEB-INF/applicationContext.xml#L30) a 
 [tady](https://github.com/moravianlibrary/MEditor/blob/master/editor-security/src/main/security/applicationContext.xml#L30).
 
-Zatrhneme: `Single instance only`
-
-Module: `editor-webapp`
-
-Zatrhneme: `Use Super Dev Mode`
-
-GWT Modules to load: `cz.mzk.editor.MEditorDev`
-
-VM options: `-Xmx4096m -XX:MaxPermSize=512M`
-
-Dev Mode parameters: *změníme PATH-TO-MEDITOR* `-war PATH-TO-MEDITOR/MEditor/editor-webapp/target/editor-webapp-2.0.0-SNAPSHOT`
-
-**Environmental variables**: `superDevMode=true` (configuration property `superDevMode` je popsaná [zde](https://github.com/moravianlibrary/MEditor/wiki/Configuration-Properties-File#parameters))
-
-Start page: `meditor.html`
-
-odstraníme `make`
+* Zatrhneme: `Single instance only`
+* Module: `editor-webapp`
+* Zatrhneme: `Use Super Dev Mode`
+* GWT Modules to load: `cz.mzk.editor.MEditorDev`
+* VM options: `-Xmx4096m -XX:MaxPermSize=512M`
+* Dev Mode parameters: *změníme PATH-TO-MEDITOR* `-war PATH-TO-MEDITOR/MEditor/editor-webapp/target/editor-webapp-2.0.0-SNAPSHOT`
+* **Environmental variables**: `superDevMode=true` (configuration property `superDevMode` je popsaná [zde](https://github.com/moravianlibrary/MEditor/wiki/Configuration-Properties-File#parameters))
+* Start page: `meditor.html`
+* odstraníme `make`
