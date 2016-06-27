@@ -165,5 +165,5 @@ SuperDevMode nefunguje s `https`. Je nutné jej pro vývoj vypnout
 * VM options: `-Xmx4096m -XX:MaxPermSize=512M`
 * Dev Mode parameters: `-war <path-to-repo>/editor-webapp/target/editor-webapp-2.0.0-SNAPSHOT`
 * **Environmental variables**: `superDevMode=true` (configuration property `superDevMode` je popsaná [zde](https://github.com/moravianlibrary/MEditor/wiki/Configuration-Properties-File#parameters))
-* Start page: `meditor.html`
+* Start page: `html/login.html`
 * odstraníme `make`
