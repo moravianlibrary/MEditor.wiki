@@ -71,13 +71,11 @@ Pro snadné spuštění služeb nutných pro provoz MEditoru, využijeme nástro
 
 V domovském adresáři si vytvoříme složku medit-test-space se souborem docker-compose.yml
 
-	$ mkdir ~/medit-docker-components
+    $ mkdir ~/medit-docker-components
+    $ cd ~/medit-docker-components
+    $ vim docker-compose.yml
 
-	$ cd ~/medit-docker-components
-
-	$ vim docker-compose.yml
-
-Do souboru docker-compose.yml vložíme tyto řádky:
+Do souboru `docker-compose.yml` vložíme tyto řádky:
 
     meditorPostgres:
       image: "postgres:9.3"
@@ -108,6 +106,15 @@ Do souboru docker-compose.yml vložíme tyto řádky:
       -  LDAP_LOGIN_DN=cn=admin,dc=medit,dc=mzk,dc=cz
       ports:
       - "444:443"
+
+### Kontejner LDAP s vytvořeným uživatelem
+Pro usnadňení práce lze v `docker-compose.yml` nahradit kontejner `ldap` imagem [jirikrepl/slapd](https://hub.docker.com/r/jirikrepl/slapd/). V kontejeneru je již založen uživatel *medit* s heslem *medit* a nemusí se znovu vytvářet (viz níže).
+
+    ldap:
+      image: jirikrepl/slapd
+      restart: always
+      ports:
+      - "389:389"
 
 Docker kontejner spustíme příkazem:
 
