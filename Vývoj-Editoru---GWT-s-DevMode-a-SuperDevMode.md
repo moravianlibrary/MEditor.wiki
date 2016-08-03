@@ -170,7 +170,7 @@ SuperDevMode nefunguje s `https`. **Je nutné jej pro vývoj vypnout**
 * Zatrhneme: `Use Super Dev Mode`
 * GWT Modules to load: `cz.mzk.editor.MEditorDev`
 * VM options: `-Xmx4096m -XX:MaxPermSize=512M`
-* Dev Mode parameters: `-war <path-to-repo>/editor-webapp/target/editor-webapp-2.0.0-SNAPSHOT`
+* Dev Mode parameters: `-war <full-path-to-repository>/editor-webapp/target/editor-webapp-2.0.0-SNAPSHOT` (pro domovský adresář použíjte `/home/<username>`, ne `~`)
 * **Environmental variables**: `superDevMode=true` (configuration property `superDevMode` je popsaná [zde](https://github.com/moravianlibrary/MEditor/wiki/Configuration-Properties-File#parameters))
 * Start page: `html/login.html`
 * odstraníme `make`
