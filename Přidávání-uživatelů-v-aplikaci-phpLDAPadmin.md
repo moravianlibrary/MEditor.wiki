@@ -2,7 +2,7 @@ Součastí standardní Docker instalace je server s LDAP a aplikace phpLDAPadmin
 Nastavení tohoto kontejneru je v souboru [docker-compose.yml](https://github.com/moravianlibrary/MEditor/wiki/Instalace#docker-composeyml).
 
 Kontejner `phpldapadmin` vystavuje vůči hostujícímu stroji (obvykle localhost) port 444.
-K aplikci tedy přistoupíme **protokolem https** na adrese: [https://localhost:444](https://localhost:444) 
+K aplikaci tedy přistoupíme na adrese: [**https**://localhost:444](https://localhost:444) 
 
 Heslo do `Ldapu` najdeme v 
 [docker-compose.yml](https://github.com/moravianlibrary/MEditor/wiki/Instalace#docker-composeyml)
