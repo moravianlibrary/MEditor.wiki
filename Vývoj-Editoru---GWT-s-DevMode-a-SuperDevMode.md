@@ -161,7 +161,7 @@ Dev mode funguje jen ve Firefoxu maximálně do [verze 26](https://ftp.mozilla.o
 
 #### SuperDev mode
 
-SuperDevMode nefunguje s `https`. Je nutné jej pro vývoj vypnout 
+SuperDevMode nefunguje s `https`. **Je nutné jej pro vývoj vypnout**
 [tady](https://github.com/moravianlibrary/MEditor/blob/master/editor-webapp/src/main/webapp/WEB-INF/applicationContext.xml#L30) a 
 [tady](https://github.com/moravianlibrary/MEditor/blob/master/editor-security/src/main/security/applicationContext.xml#L30).
 
