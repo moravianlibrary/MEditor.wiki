@@ -1,5 +1,3 @@
-# Instalace
-
 Systém MEditor je distribuován jako sada Docker obrazů, které jsou orchestrovány pomocí nástroje docker-compose.
 
 #### Doporučená konfigurace:
