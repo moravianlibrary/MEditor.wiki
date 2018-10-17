@@ -1,3 +1,5 @@
+# Tato aplikace není dále vyvíjena a využívá knihovny s řadou bezpečnostních děr - nedoporučujeme ji instalovat a používat!
+
 Systém MEditor je distribuován jako sada Docker obrazů, které jsou orchestrovány pomocí nástroje docker-compose.
 
 #### Doporučená konfigurace:
